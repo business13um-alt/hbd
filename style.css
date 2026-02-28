@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08090b;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+#particles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#intro,
+#main-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#intro {
+    background: radial-gradient(circle at center, #1b1e26 0%, #08090b 100%);
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+    flex-direction: column;
+}
+
+.gift-icon-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.gift-box {
+    width: 250px;
+    height: auto;
+    filter: drop-shadow(0 15px 35px rgba(255, 215, 0, 0.4));
+    transition: filter 0.3s ease;
+}
+
+.pulse-anim {
+    animation: pulseGift 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pulseGift {
+    0% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 15px 35px rgba(255, 215, 0, 0.4));
+    }
+
+    50% {
+        transform: scale(1.05) translateY(-15px);
+        filter: drop-shadow(0 25px 50px rgba(255, 215, 0, 0.7));
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 15px 35px rgba(255, 215, 0, 0.4));
+    }
+}
+
+.intro-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.85);
+    animation: floatText 3s infinite ease-in-out;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes floatText {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    padding: 3.5rem 4rem;
+    max-width: 750px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.05);
+    transform: scale(0.9);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.highlight-name {
+    font-size: 7.5rem;
+    /* A beautiful pink/gold/purple gradient for Irsa */
+    background: linear-gradient(135deg, #fceabb, #f8b500, #ff7e5f, #feb47b);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    padding-top: 10px;
+    filter: drop-shadow(0px 0px 20px rgba(255, 126, 95, 0.5));
+    animation: gradientFlow 6s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.messages-container {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    /* Fixed height for absolute cards */
+    margin: 1.5rem 0 3rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.msg-card {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(30px) scale(0.9) rotateX(-10deg);
+    pointer-events: none;
+    /* We'll animate these properties with GSAP, but these are defaults */
+}
+
+/* Let the first message be positioned nicely before GSAP takes over if needed */
+.msg-card.active-msg {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    pointer-events: auto;
+}
+
+.msg-card p {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: #f0f0f0;
+    font-weight: 300;
+    letter-spacing: 0.8px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.button-group {
+    position: relative;
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.action-btn {
+    position: absolute;
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    border: none;
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 10px 25px rgba(255, 126, 95, 0.4);
+    opacity: 0;
+    /* Hidden for GSAP reveal */
+    transform: translateY(20px);
+}
+
+/* Hover effects managed by CSS for performance */
+.action-btn:hover {
+    box-shadow: 0 15px 35px rgba(255, 126, 95, 0.6);
+    transform: translateY(-3px) !important;
+    /* Override inline transform from GSAP hover */
+    transition: all 0.3s ease;
+}
+
+.action-btn:active {
+    transform: translateY(1px) !important;
+}
+
+#surprise-btn {
+    background: linear-gradient(45deg, #fceabb, #f8b500);
+    color: #222;
+    box-shadow: 0 10px 25px rgba(248, 181, 0, 0.4);
+}
+
+#surprise-btn:hover {
+    box-shadow: 0 15px 35px rgba(248, 181, 0, 0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .highlight-name {
+        font-size: 5.5rem;
+    }
+
+    .intro-text {
+        font-size: 1.4rem;
+    }
+
+    .messages-container {
+        height: 200px;
+    }
+
+    .msg-card p {
+        font-size: 1.2rem;
+    }
+
+    .action-btn {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* --- Premium Interactive Effects --- */
+.shooting-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8), 0 0 20px 5px rgba(248, 181, 0, 0.5);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(270deg, #ffffff, transparent);
+    opacity: 0.8;
+}
+
+.magic-spark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 15px 4px #ff7e5f, 0 0 30px #f8b500;
+}

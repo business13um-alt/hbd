@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Irsa!</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div id="intro">
+        <div class="gift-icon-container">
+            <!-- Inline Premium SVG Gift to avoid any network access denied issues entirely -->
+            <svg class="gift-box pulse-anim" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"
+                style="width: 200px; height: auto;">
+                <defs>
+                    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff7e5f;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#feb47b;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#fceabb;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#f8b500;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#f0f0f0;stop-opacity:0.6" />
+                    </linearGradient>
+                    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.3" />
+                    </filter>
+                </defs>
+                <g filter="url(#dropShadow)">
+                    <!-- Main Box body -->
+                    <rect x="12" y="28" width="40" height="30" rx="4" fill="url(#boxGrad)" />
+                    <!-- Vertical Ribbon -->
+                    <rect x="28" y="28" width="8" height="30" fill="url(#ribbonGrad)" />
+
+                    <!-- Lid -->
+                    <rect x="8" y="20" width="48" height="12" rx="3" fill="url(#lidGrad)" />
+                    <!-- Vertical Ribbon on Lid -->
+                    <rect x="28" y="20" width="8" height="12" fill="url(#ribbonGrad)" />
+
+                    <!-- Bow loops -->
+                    <path d="M 32 20 C 22 10, 10 20, 32 20" fill="url(#ribbonGrad)" opacity="0.9" />
+                    <path d="M 32 20 C 42 10, 54 20, 32 20" fill="url(#ribbonGrad)" opacity="0.9" />
+
+                    <!-- Bow center tie -->
+                    <circle cx="32" cy="20" r="4" fill="#ffffff" opacity="0.95" />
+                </g>
+            </svg>
+            <h1 class="intro-text">Tap the gift to unwrap Irsa's surprise...</h1>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <div class="glass-card">
+            <h1 class="title">Happy Birthday,<br><span class="highlight-name">Irsa!</span></h1>
+
+            <div class="messages-container">
+                <div class="msg-card active-msg">
+                    <p>May Allah bless you with a life full of endless joy, profound peace, and radiant health.</p>
+                </div>
+                <div class="msg-card">
+                    <p>Your grace, kindness, and beautiful soul bring so much light into this world.</p>
+                </div>
+                <div class="msg-card">
+                    <p>May this new chapter bring brilliant adventures, immense happiness, and uniquely wonderful
+                        moments.</p>
+                </div>
+                <div class="msg-card">
+                    <p>You are cherished, celebrated, and deeply appreciated—today, tomorrow, and always.</p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="next-btn" class="action-btn">Unwrap Next Blessing ✨</button>
+                <button id="surprise-btn" class="action-btn hidden-btn" style="display: none;">Celebrate Now!
+                    🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
